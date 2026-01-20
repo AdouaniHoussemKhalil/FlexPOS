@@ -1,0 +1,71 @@
+# =========================
+# .NET / Visual Studio
+# =========================
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# =========================
+# .NET MAUI
+# =========================
+**/Platforms/**/bin/
+**/Platforms/**/obj/
+
+# Android
+**/Platforms/Android/.gradle/
+**/Platforms/Android/local.properties
+**/Platforms/Android/*.keystore
+**/Platforms/Android/*.jks
+
+# Android build outputs
+*.apk
+*.aab
+
+# =========================
+# iOS / macOS
+# =========================
+**/Platforms/iOS/Pods/
+**/Platforms/iOS/*.xcworkspace
+**/Platforms/MacCatalyst/*.app
+
+# =========================
+# Windows
+# =========================
+AppPackages/
+BundleArtifacts/
+*.msix
+*.appx
+
+# =========================
+# Logs / Temp
+# =========================
+*.log
+*.tmp
+*.temp
+
+# =========================
+# SQLite / Local data
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# Secrets
+# =========================
+secrets.json
+appsettings.Development.json
+
+# =========================
+# OS
+# =========================
+Thumbs.db
+.DS_Store
