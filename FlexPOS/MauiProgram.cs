@@ -4,6 +4,8 @@ using FlexPOS.Data.Repos.Interfaces;
 using FlexPOS.Data.Repos.SQLite;
 using FlexPOS.Data.Database;
 using FlexPOS.Services;
+using FlexPOS.Features.Activation.ViewModels;
+using FlexPOS.Features.Activation.Views;
 
 
 namespace FlexPOS
@@ -33,6 +35,10 @@ namespace FlexPOS
             // Repos et services (Repo<T> dépend de AppDatabase)
             builder.Services.AddTransient(typeof(IRepo<>), typeof(Repo<>));
             builder.Services.AddServices();
+            builder.Services.AddTransient<FlexPOS.Features.Activation.ViewModels.ActivationViewModel>();
+            builder.Services.AddTransient<ActivationPage>();
+            builder.Services.AddTransient<FlexPOS.Features.Products.ViewModels.ProductsViewModel>();
+            builder.Services.AddTransient<FlexPOS.Features.Products.Views.ProductsPage>();
 
             var app = builder.Build();
 

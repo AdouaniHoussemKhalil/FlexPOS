@@ -2,23 +2,21 @@
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
         public MainPage()
         {
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        private async void OnOpenActivationClicked(object? sender, EventArgs e)
         {
-            count++;
+            // si tu as enregistré la route : 
+            await Shell.Current.GoToAsync(nameof(FlexPOS.Features.Activation.Views.ActivationPage));
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+            // ou si tu as utilisé la route "ActivationPage" string :
+            // await Shell.Current.GoToAsync("ActivationPage");
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            // tu peux aussi envoyer des paramètres : 
+            // await Shell.Current.GoToAsync($"ActivationPage?tenantId={tenantId}");
         }
     }
 }

@@ -67,10 +67,18 @@
 
 	<ItemGroup>
 	  <Folder Include="Data\Seed\" />
-	  <Folder Include="Features\Activation\" />
 	  <Folder Include="Features\Orders\" />
+	  <Folder Include="Features\Products\Models\" />
 	  <Folder Include="Features\Settings\" />
-	  <Folder Include="Features\Products\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Features\Activation\Views\ActivationPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Features\Products\Views\ProductsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	</ItemGroup>
 
 </Project>

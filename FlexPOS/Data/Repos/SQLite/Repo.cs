@@ -6,9 +6,9 @@ using System.Linq.Expressions;
 
 namespace FlexPOS.Data.Repos.SQLite
 {
-    public abstract class Repo<T> : IRepo<T> where T : class, IEntity, new()
+    public class Repo<T> : IRepo<T> where T : class, IEntity, new()
     {
-        protected readonly SQLiteConnection _sQLiteConnection;
+        private readonly SQLiteConnection _sQLiteConnection;
         public Repo(AppDatabase appDatabase)
         {
             _sQLiteConnection = appDatabase.Connection;

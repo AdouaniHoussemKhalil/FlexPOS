@@ -28,7 +28,7 @@ namespace FlexPOS.Services.Orders
         {
             var order = GetById(orderId);
             item.OrderId = orderId;
-            order.OrderItems.Add(item);
+            //order.OrderItems.Add(item);
             _orderRepos.Update(order);
         }
 
@@ -81,23 +81,23 @@ namespace FlexPOS.Services.Orders
         public void RemoveItem(Guid orderId, OrderItem item)
         {
             var order = GetById(orderId);
-            order.OrderItems.Remove(item);
+            //order.OrderItems.Remove(item);
             _orderRepos.Update(order);
         }
 
         private void HandlePay(Order order)
         {
-            if (_ruleService.IsEnabled(order.TenantId, RuleCodes.STOCKENABLED))
-            {
-                var groups = order.OrderItems.Select(x => new { PID = x.ProductId, Q = x.Quantity });
+            //if (_ruleService.IsEnabled(order.TenantId, RuleCodes.STOCKENABLED))
+            //{
+            //    var groups = order.OrderItems.Select(x => new { PID = x.ProductId, Q = x.Quantity });
 
-                var products = _productService.Filter(x => groups.Select(x => x.PID).Contains(x.Id)).ToList();
+            //    var products = _productService.Filter(x => groups.Select(x => x.PID).Contains(x.Id)).ToList();
 
-                foreach (var product in products)
-                {
-                    _productService.Update(new UpdateProduct { StockQuantity = product.StockQuantity - groups.First(x => x.PID == product.Id).Q });
-                }
-            }
+            //    foreach (var product in products)
+            //    {
+            //        _productService.Update(new UpdateProduct { StockQuantity = product.StockQuantity - groups.First(x => x.PID == product.Id).Q });
+            //    }
+            //}
         }
     }
 }

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FlexPOS.Features.Activation.Views.ActivationPage"
+    Title="Activation">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Créer un compte (Tenant)" FontAttributes="Bold" FontSize="18" />
+
+            <Label Text="Business type" />
+            <Picker ItemsSource="{Binding BusinessTypes}" SelectedItem="{Binding SelectedBusinessType}" />
+
+            <Label Text="Langue" />
+            <Picker ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" />
+
+            <Label Text="Email" />
+            <Entry Text="{Binding Email}" Keyboard="Email" Placeholder="exemple@domaine.tn" />
+
+            <Label Text="Téléphone" />
+            <Entry Text="{Binding Phone}" Placeholder="+216..." />
+
+            <Label Text="Adresse" />
+            <Editor Text="{Binding Address}" HeightRequest="80" />
+
+            <Label Text="Devise" />
+            <Entry Text="{Binding Currency}" />
+
+            <Label Text="Logo URL (optionnel)" />
+            <Entry Text="{Binding LogoUrl}" />
+
+            <Button BackgroundColor="Black" TextColor="White" Text="Vérifier" Clicked="OnVerifyClicked" Command="{Binding ActivateCommand}"/>
+
+            <Label Text="{Binding State.Message}" />
+
+            <!-- Verification UI sans convertisseurs -->
+            <StackLayout IsVisible="{Binding IsAwaitingCode}">
+                <Label Text="Code de vérification" />
+                <Entry Text="{Binding VerificationCode}" />
+                <Button Text="Vérifier" Command="{Binding VerifyCodeCommand}" />
+            </StackLayout>
+
+            <Label Text="Activation réussie" IsVisible="{Binding IsCompleted}" TextColor="Green" />
+            <Label Text="Activation échouée" IsVisible="{Binding IsFailed}" TextColor="Red" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -19,6 +19,8 @@ namespace FlexPOS.Services.Tenants
             var tenant = new Tenant(
                 code: GenerateTenantCode(activateTenant.BusinessType),
                 businessType: activateTenant.BusinessType,
+                phoneNumber: activateTenant.Phone,
+                logoUrl: activateTenant.LogoUrl,
                 email: activateTenant.Email,
                 currency: activateTenant.Currency,
                 language: activateTenant.Language);
@@ -31,9 +33,13 @@ namespace FlexPOS.Services.Tenants
         {
             var random = new Random();
 
+            var letters = new string(Enumerable.Range(0, 6)
+                .Select(_ => Constants.Letters[random.Next(Constants.Letters.Length)])
+                .ToArray());
+
             return string.Format("{0}-{1}",
                 businessType.ToString().Substring(0, 3).ToUpper(),
-                Enumerable.Range(0,6).Select(_ => Constants.Letters[random.Next(Constants.Letters.Length)]).ToArray());
+                letters);
         }
 
         public Tenant Update(UpdateTenant updateTenant)

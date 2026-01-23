@@ -23,7 +23,6 @@ namespace FlexPOS.Core.Entites
         public decimal TotalAmount { get; set; }
         public decimal PaidAmount { get; set; }
         public decimal DiscountAmount { get; set; } = 0;
-        public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
         public string Status { get; set; }
         public Order(
@@ -47,7 +46,7 @@ namespace FlexPOS.Core.Entites
             
         public void CalculateTotals()
         {
-            TotalAmount = OrderItems.Sum(x => x.TotalWithTax);
+            TotalAmount = 50;
             PaidAmount = TotalAmount - DiscountAmount;
         }
 

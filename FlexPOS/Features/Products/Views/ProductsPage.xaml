@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FlexPOS.Features.Products.Views.ProductsPage"
+    Title="Produits"
+    x:DataType="viewmodels:ProductsViewModel"
+    xmlns:viewmodels="clr-namespace:FlexPOS.Features.Products.ViewModels">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="12" RowSpacing="8">
+        <!-- Formulaire -->
+        <StackLayout Grid.Row="0" Orientation="Vertical" Spacing="6">
+            <Entry Placeholder="Nom" Text="{Binding Name}" />
+            <Grid ColumnDefinitions="*,100" ColumnSpacing="8">
+                <Entry Grid.Column="0" Placeholder="Prix" Keyboard="Numeric" Text="{Binding PrHorizontalOptionsice}" />
+                <Entry Grid.Column="1" Placeholder="Quantité" Keyboard="Numeric" Text="{Binding StockQuantity}" WidthRequest="100" />
+            </Grid>
+            <Picker ItemsSource="{Binding UnitTypes}" SelectedItem="{Binding SelectedUnitType}" />
+            <Entry Placeholder="Image URL" Text="{Binding ImageUrl}" />
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Créer" Command="{Binding CreateCommand}" />
+                <Button Text="Modifier" Command="{Binding UpdateCommand}" />
+                <Button Text="Supprimer" Command="{Binding DeleteCommand}" />
+                <Button Text="Rafraîchir" Command="{Binding RefreshCommand}" />
+            </HorizontalStackLayout>
+        </StackLayout>
+
+        <!-- Liste -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Products}"  SelectionMode="Single" SelectedItem="{Binding SelectedProduct}" >
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10" Margin="4">
+                        <HorizontalStackLayout  Spacing="12">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Price, StringFormat='Prix: {0:C}'}" />
+                            <Label Text="{Binding StockQuantity, StringFormat='Stock: {0}'}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Footer -->
+        <Label Grid.Row="2" Text="Gestion des produits" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

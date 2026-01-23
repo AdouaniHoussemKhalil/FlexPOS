@@ -23,7 +23,7 @@ namespace FlexPOS.Core.Entites
         public bool IsActive { get; set; }
         public DateTime CreatedAt { get; set; }   
 
-        public Tenant(string code,string email ,BusinessType businessType ,string? currency, Language? language)
+        public Tenant(string code,string email ,BusinessType businessType, string? phoneNumber, string? logoUrl, string? currency, Language? language)
         {
             Id = Guid.NewGuid();
             Code = code;
@@ -31,6 +31,8 @@ namespace FlexPOS.Core.Entites
             Email = email;
             Currency = currency ?? "DT";
             Language = language ?? Language.AR;
+            Phone = phoneNumber;
+            LogoUrl = logoUrl;  
             IsActive = false;
             CreatedAt = DateTime.UtcNow;
         }
